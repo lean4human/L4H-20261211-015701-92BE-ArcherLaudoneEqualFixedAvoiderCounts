@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-015701-92BE-ArcherLaudoneEqualFixedAvoiderCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a given pattern $\\sigma\\in S_3$, characterize all pairs of integers $(i,j)$ for which\n$$\nf_n^i(\\sigma)=f_n^j(\\sigma)\\qquad\\text{for every integer }n\\ge 1.\n$$\nHere $f_n^k(\\sigma)$ counts the permutations $\\pi\\in S_n$ that avoid $\\sigma$ in one-line notation and satisfy $\\theta^k(\\pi)=\\pi$.\n\nThe Lean target asks for a computable criterion that takes the pattern and the two iteration numbers as input and returns true exactly for the pairs in question.",
+          "title": "Equality of fixed-avoider counts under the fundamental bijection",
+          "value": "A classification identifies exactly which iterates have the same counts at every positive permutation size, for each of the six patterns of length three."
+        },
+        "zh": {
+          "statement": "给定模式 $\\sigma\\in S_3$，刻画满足下式的所有整数对 $(i,j)$。\n$$\nf_n^i(\\sigma)=f_n^j(\\sigma)\\qquad\\text{对每个整数 }n\\ge 1.\n$$\n其中 $f_n^k(\\sigma)$ 计数所有在单行记法中规避 $\\sigma$ 且满足 $\\theta^k(\\pi)=\\pi$ 的排列 $\\pi\\in S_n$。\n\nLean 目标要求给出可计算的判定准则。输入为模式与两个迭代次数，准则恰在这两个次数满足题意时返回真。",
+          "title": "基本双射迭代下的避模式不动点计数何时相等",
+          "value": "完整刻画将对六种长为三的模式分别确定，哪些迭代次数在所有正排列长度上给出相同的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Robert P. Laudone"
+        ],
+        "locator": "Question 5.8 on page 19, with the definitions of pattern avoidance and the fundamental bijection on page 2 and the fixed-avoider counts and integer action on page 15.",
+        "path": "README.md",
+        "prior_credit": "Kassie Archer and Robert P. Laudone posed the general question. They reported recurring equalities among the counts and followed the question with two conjectures about particular comparisons.",
+        "revision": "2d912576f6de6971b5d18f354eb23f934590ae80",
+        "sha256": "864cf93883dd5d28edcbdce6837d22901ebcc9a19a41d99e93b37359bead5ea0"
+      },
+      "state": "preparing",
+      "target_digest": "1f4b92e53f48e1ccbea60c66a07cd883261e2e67858170a1e8c69e631b71e7ca"
+    }
+  }
 }
