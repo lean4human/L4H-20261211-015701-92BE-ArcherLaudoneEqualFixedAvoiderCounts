@@ -24,6 +24,30 @@
           "value": "完整刻画将对六种长为三的模式分别确定，哪些迭代次数在所有正排列长度上给出相同的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "At lengths one and two there is no increasing triple of positions. The identity is the zero iterate, and each negative iterate has the same fixed set as its positive inverse. Length zero is outside the equality requirement.",
+        "correspondence": {
+          "conclusion": "A single computable Boolean criterion must accept exactly the pattern and exponent pairs whose two counts agree at every positive size. Both directions are part of the obligation.",
+          "correspondence": "The target shifts labels and positions down by one, preserves all strict comparisons, constructs the cycle word of the fundamental bijection, and takes the cardinality of the resulting finite fixed-avoider set.",
+          "definitions": "Section 2 on page 2 defines one-line pattern containment and the largest-entry cycle convention. Section 5 on page 15 defines the integer action and the count of its fixed permutations avoiding the given pattern.",
+          "hypotheses": "The pattern is a permutation of three symbols. The two exponents are integers in the action defined by the authors. The same pattern is used in both counts, and the lengths compared are positive.",
+          "reviewer": "site-review-jD4BuCIs6ReYs027kv0N99-J_U4Dq8DKZ9-SsUyeWvo",
+          "scope": "The target formalizes the separately numbered Question 5.8. The third-iterate series is an independently specified item of Conjecture 5.6. Conjectures 5.9 and 5.10 specify their own comparisons.",
+          "source_statement": "Section 5, page 19, Question 5.8 of the first arXiv version asks when the two iteration-indexed sequences for a given length-three pattern agree at every positive size."
+        },
+        "dependencies": "The target is self-contained apart from Mathlib. It uses finite-index lists, the usual order comparison, function iteration, finite-set cardinality and the computability predicate.",
+        "domains": "The pattern ranges over all six permutations of three symbols, the exponents over all integers, and the counts over positive natural lengths. Finite subsets of one-line words encode the size-indexed permutation sets.",
+        "evidence": {
+          "audit_sha256": "a82400869dba0b9d03b2cbf6ce3622afe3346aaebd257efd4251370e0d2b170d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "de9f10c47469cb16bfe7e39b531075849f71778836a0177aa78da97a2ab3fc54"
+        },
+        "nonvacuity": "For each pattern and exponent pair the criterion is tested against all positive lengths. Equal exponents give affirmative instances, and the computability obligation constrains one uniform function on unbounded inputs.",
+        "preparer": "site-publication-2d912576f6de6971b5d18f354eb23f934590ae80",
+        "reviewer": "site-review-jD4BuCIs6ReYs027kv0N99-J_U4Dq8DKZ9-SsUyeWvo",
+        "source_sha256": "864cf93883dd5d28edcbdce6837d22901ebcc9a19a41d99e93b37359bead5ea0",
+        "target_digest": "1f4b92e53f48e1ccbea60c66a07cd883261e2e67858170a1e8c69e631b71e7ca"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "2d912576f6de6971b5d18f354eb23f934590ae80",
         "sha256": "864cf93883dd5d28edcbdce6837d22901ebcc9a19a41d99e93b37359bead5ea0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1f4b92e53f48e1ccbea60c66a07cd883261e2e67858170a1e8c69e631b71e7ca"
     }
   }

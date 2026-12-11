@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $S_n$ for the permutations of $\\{1,\\ldots,n\\}$.",
+      "id": "permutation-domain",
+      "lean_fragment": "    ({word : List ℕ | word.Perm (List.range n) ∧ avoids σ word ∧\n      Function.iterate theta k.natAbs word = word} : Set (List ℕ)).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation $\\pi$ avoids $\\sigma$ if there are no indices $1\\le a_1<a_2<a_3\\le n$ such that $\\pi(a_r)<\\pi(a_s)$ holds exactly when $\\sigma(r)<\\sigma(s)$ for every $r,s\\in\\{1,2,3\\}$.",
+      "id": "pattern-avoidance",
+      "lean_fragment": "  let avoids : Equiv.Perm (Fin 3) → List ℕ → Prop := fun σ word =>\n    ¬ ∃ positions : Fin 3 → Fin word.length,\n      StrictMono positions ∧\n        ∀ a b : Fin 3, word.get (positions a) < word.get (positions b) ↔ σ a < σ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fundamental bijection $\\theta$ writes each cycle of $\\pi$ starting with its largest entry, orders the cycles by increasing largest entry, and removes the parentheses to obtain a new permutation in one-line notation.",
+      "id": "fundamental-bijection",
+      "lean_fragment": "  let theta : List ℕ → List ℕ := fun word =>\n    let labels := List.range word.length\n    let successor : ℕ → ℕ := fun x => word.getD x 0\n    labels.flatMap fun start =>\n      let orbit := labels.map fun k => Function.iterate successor k start\n      if orbit.any (fun x => decide (start < x)) then []\n      else start :: (orbit.drop 1).takeWhile (fun x => x != start)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The zero iterate is the identity. Negative iterates use the inverse bijection, so $\\theta^k$ and $\\theta^{|k|}$ have the same fixed points for every integer $k$.",
+      "id": "integer-iterates",
+      "lean_fragment": "  let fixedCount : Equiv.Perm (Fin 3) → ℕ → ℤ → ℕ := fun σ n k =>\n    ({word : List ℕ | word.Perm (List.range n) ∧ avoids σ word ∧\n      Function.iterate theta k.natAbs word = word} : Set (List ℕ)).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $f_n^k(\\sigma)$ counts the permutations $\\pi\\in S_n$ that avoid $\\sigma$ in one-line notation and satisfy $\\theta^k(\\pi)=\\pi$.",
+      "id": "fixed-avoider-count",
+      "lean_fragment": "    ({word : List ℕ | word.Perm (List.range n) ∧ avoids σ word ∧\n      Function.iterate theta k.natAbs word = word} : Set (List ℕ)).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a given pattern $\\sigma\\in S_3$, characterize all pairs of integers $(i,j)$ for which\n$$\nf_n^i(\\sigma)=f_n^j(\\sigma)\\qquad\\text{for every integer }n\\ge 1.\n$$",
+      "id": "equality-for-all-positive-lengths",
+      "lean_fragment": "      ∀ (σ : Equiv.Perm (Fin 3)) (i j : ℤ),\n        criterion ((σ 0).val, (σ 1).val, (σ 2).val, i.natAbs, j.natAbs) = true ↔\n          ∀ n : ℕ, 1 ≤ n → fixedCount σ n i = fixedCount σ n j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for a computable criterion that takes the pattern and the two iteration numbers as input and returns true exactly for the pairs in question.",
+      "id": "computable-criterion",
+      "lean_fragment": "  ∃ criterion : ℕ × ℕ × ℕ × ℕ × ℕ → Bool,\n    Computable criterion ∧\n      ∀ (σ : Equiv.Perm (Fin 3)) (i j : ℤ),\n        criterion ((σ 0).val, (σ 1).val, (σ 2).val, i.natAbs, j.natAbs) = true ↔\n          ∀ n : ℕ, 1 ≤ n → fixedCount σ n i = fixedCount σ n j",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d912576f6de6971b5d18f354eb23f934590ae80",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a computable criterion whose inputs are the pattern and the two iteration numbers. It should return true exactly when their fixed-avoider counts agree at every positive permutation length.",
+      "credit": "Kassie Archer and Robert P. Laudone posed Question 5.8 in the first arXiv version of Pattern avoidance and the fundamental bijection in 2024. Their paper supplies the definitions and records the observations that led to the question.",
+      "motivation": "Archer and Laudone observed that some iteration numbers appear to give the same sequence of counts for permutations that avoid a given pattern of length three and are fixed by the corresponding iterate of the fundamental bijection. They ask when this equality holds across all positive lengths.",
+      "statement": "For a given pattern $\\sigma\\in S_3$, characterize all pairs of integers $(i,j)$ for which\n$$\nf_n^i(\\sigma)=f_n^j(\\sigma)\\qquad\\text{for every integer }n\\ge 1.\n$$\nHere $f_n^k(\\sigma)$ counts the permutations $\\pi\\in S_n$ that avoid $\\sigma$ in one-line notation and satisfy $\\theta^k(\\pi)=\\pi$.\n\nThe Lean target asks for a computable criterion that takes the pattern and the two iteration numbers as input and returns true exactly for the pairs in question.",
+      "title": "Equality of fixed-avoider counts under the fundamental bijection"
+    },
+    "zh": {
+      "contribution": "形式化目标要求给出一个可计算的判定准则，以模式和两个迭代次数作为输入。恰当且仅当这两个次数在每个正排列长度上的避模式不动点计数都相等时，准则返回真。",
+      "credit": "Kassie Archer 与 Robert P. Laudone 在 2024 年论文《Pattern avoidance and the fundamental bijection》的第一版预印本中提出问题 5.8，定义了所用的计数，并记载了引出问题的观察。",
+      "motivation": "Archer 与 Laudone 观察到，给定一个三元模式，一些不同的迭代次数似乎给出同一避模式不动点计数序列。他们询问哪些次数对在每个正排列长度上都给出相同的计数。",
+      "statement": "给定模式 $\\sigma\\in S_3$，刻画满足下式的所有整数对 $(i,j)$。\n$$\nf_n^i(\\sigma)=f_n^j(\\sigma)\\qquad\\text{对每个整数 }n\\ge 1.\n$$\n其中 $f_n^k(\\sigma)$ 计数所有在单行记法中规避 $\\sigma$ 且满足 $\\theta^k(\\pi)=\\pi$ 的排列 $\\pi\\in S_n$。\n\nLean 目标要求给出可计算的判定准则。输入为模式与两个迭代次数，准则恰在这两个次数满足题意时返回真。",
+      "title": "基本双射迭代下的避模式不动点计数何时相等"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-015701-92BE-ArcherLaudoneEqualFixedAvoiderCounts",
+  "review_scope": {
+    "boundary_cases": "At lengths one and two there is no increasing triple of positions. The identity is the zero iterate, and each negative iterate has the same fixed set as its positive inverse. Length zero is outside the equality requirement.",
+    "correspondence": {
+      "conclusion": "A single computable Boolean criterion must accept exactly the pattern and exponent pairs whose two counts agree at every positive size. Both directions are part of the obligation.",
+      "correspondence": "The target shifts labels and positions down by one, preserves all strict comparisons, constructs the cycle word of the fundamental bijection, and takes the cardinality of the resulting finite fixed-avoider set.",
+      "definitions": "Section 2 on page 2 defines one-line pattern containment and the largest-entry cycle convention. Section 5 on page 15 defines the integer action and the count of its fixed permutations avoiding the given pattern.",
+      "hypotheses": "The pattern is a permutation of three symbols. The two exponents are integers in the action defined by the authors. The same pattern is used in both counts, and the lengths compared are positive.",
+      "reviewer": "site-review-jD4BuCIs6ReYs027kv0N99-J_U4Dq8DKZ9-SsUyeWvo",
+      "scope": "The target formalizes the separately numbered Question 5.8. The third-iterate series is an independently specified item of Conjecture 5.6. Conjectures 5.9 and 5.10 specify their own comparisons.",
+      "source_statement": "Section 5, page 19, Question 5.8 of the first arXiv version asks when the two iteration-indexed sequences for a given length-three pattern agree at every positive size."
+    },
+    "dependencies": "The target is self-contained apart from Mathlib. It uses finite-index lists, the usual order comparison, function iteration, finite-set cardinality and the computability predicate.",
+    "domains": "The pattern ranges over all six permutations of three symbols, the exponents over all integers, and the counts over positive natural lengths. Finite subsets of one-line words encode the size-indexed permutation sets.",
+    "nonvacuity": "For each pattern and exponent pair the criterion is tested against all positive lengths. Equal exponents give affirmative instances, and the computability obligation constrains one uniform function on unbounded inputs.",
+    "preparer": "site-publication-2d912576f6de6971b5d18f354eb23f934590ae80",
+    "reviewer": "site-review-jD4BuCIs6ReYs027kv0N99-J_U4Dq8DKZ9-SsUyeWvo",
+    "source_sha256": "864cf93883dd5d28edcbdce6837d22901ebcc9a19a41d99e93b37359bead5ea0",
+    "target_digest": "1f4b92e53f48e1ccbea60c66a07cd883261e2e67858170a1e8c69e631b71e7ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Robert P. Laudone"
+    ],
+    "locator": "Question 5.8 on page 19, with the definitions of pattern avoidance and the fundamental bijection on page 2 and the fixed-avoider counts and integer action on page 15.",
+    "path": "README.md",
+    "prior_credit": "Kassie Archer and Robert P. Laudone posed the general question. They reported recurring equalities among the counts and followed the question with two conjectures about particular comparisons.",
+    "revision": "2d912576f6de6971b5d18f354eb23f934590ae80",
+    "sha256": "864cf93883dd5d28edcbdce6837d22901ebcc9a19a41d99e93b37359bead5ea0"
+  },
+  "source_digest": "864cf93883dd5d28edcbdce6837d22901ebcc9a19a41d99e93b37359bead5ea0",
+  "sources": {
+    "README.md": {
+      "sha256": "864cf93883dd5d28edcbdce6837d22901ebcc9a19a41d99e93b37359bead5ea0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let theta : List ℕ → List ℕ := fun word =>\n    let labels := List.range word.length\n    let successor : ℕ → ℕ := fun x => word.getD x 0\n    labels.flatMap fun start =>\n      let orbit := labels.map fun k => Function.iterate successor k start\n      if orbit.any (fun x => decide (start < x)) then []\n      else start :: (orbit.drop 1).takeWhile (fun x => x != start)\n  let avoids : Equiv.Perm (Fin 3) → List ℕ → Prop := fun σ word =>\n    ¬ ∃ positions : Fin 3 → Fin word.length,\n      StrictMono positions ∧\n        ∀ a b : Fin 3, word.get (positions a) < word.get (positions b) ↔ σ a < σ b\n  let fixedCount : Equiv.Perm (Fin 3) → ℕ → ℤ → ℕ := fun σ n k =>\n    ({word : List ℕ | word.Perm (List.range n) ∧ avoids σ word ∧\n      Function.iterate theta k.natAbs word = word} : Set (List ℕ)).ncard\n  ∃ criterion : ℕ × ℕ × ℕ × ℕ × ℕ → Bool,\n    Computable criterion ∧\n      ∀ (σ : Equiv.Perm (Fin 3)) (i j : ℤ),\n        criterion ((σ 0).val, (σ 1).val, (σ 2).val, i.natAbs, j.natAbs) = true ↔\n          ∀ n : ℕ, 1 ≤ n → fixedCount σ n i = fixedCount σ n j\n",
+    "state": "preparing",
+    "target_digest": "1f4b92e53f48e1ccbea60c66a07cd883261e2e67858170a1e8c69e631b71e7ca"
+  },
+  "target_id": "proposition"
+}
