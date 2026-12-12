@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size one the range consists of zero, which decodes as the single label one. The equality test starts at positive size.",
+      "clause": "permutation-domain",
+      "conclusion": "Each paper permutation has exactly one encoded word and every word satisfying the domain condition decodes to a paper permutation.",
+      "definitions": "Adding one to every list index and value identifies the zero-based Lean permutations with the paper’s symmetric group.",
+      "dependencies": "The representation uses the natural-number range and the ordinary list permutation relation from Mathlib.",
+      "hypotheses": "The list permutation condition fixes both length and distinctness of the entries and excludes out-of-range values.",
+      "nonvacuity": "The word given by the range itself shows that the ambient permutation domain has an element at every size.",
+      "quantifiers": "For each compared natural size the domain contains all words whose entries form a permutation of the initial range.",
+      "scope_and_credit": "Section 2 on page 2 gives the permutation domain used by Archer and Laudone in their Question 5.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths one and two an increasing triple is impossible, so avoidance holds for every length-three pattern.",
+      "clause": "pattern-avoidance",
+      "conclusion": "The Lean predicate holds exactly when there is no three-term subsequence in the relative order of the given pattern.",
+      "definitions": "Strict monotonicity orders the three bounded indices. Both sides of the comparison use only relative order, which is preserved by adding one.",
+      "dependencies": "The definition uses finite index types, list access at bounded indices, and strict comparison of entries.",
+      "hypotheses": "The input pattern is a permutation of three distinct labels, and the candidate word is a permutation of the prescribed size.",
+      "nonvacuity": "At length three the unique index triple detects exactly the pattern given by the word itself.",
+      "quantifiers": "Containment uses one triple of indices, with a comparison equivalence for every pair of pattern positions. Avoidance negates the existence of such a triple.",
+      "scope_and_credit": "Section 2 on page 2 defines usual one-line avoidance. Section 5 applies it to the starting permutation in the fixed count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton cycle emits its start once, and a cycle of full word length can be listed in full even when the sampled orbit ends before the next return.",
+      "clause": "fundamental-bijection",
+      "conclusion": "The list concatenated by the target is the paper’s one-line word obtained by deleting the parentheses of the standard cycles.",
+      "definitions": "On permutation words, the lookup gives the next label in the cycle. The loop emits the cycle from its maximum and visits these maxima in increasing order.",
+      "dependencies": "Natural-number recursion returns the input at zero and applies the next step once at each successor. The cycle word can be inverted by cutting before each new left-to-right maximum.",
+      "hypotheses": "On the permutation domain every label has a valid successor and belongs to a finite cycle whose length is at most the word length.",
+      "nonvacuity": "Every cycle contributes exactly once, so the output contains each original label once and remains in the permutation domain.",
+      "quantifiers": "For each starting label the orbit samples time zero through one less than the word length, which includes every label of that cycle.",
+      "scope_and_credit": "Section 2 on page 2 gives this convention and displays the example from the one-line permutation 41352987 to 35214897.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero case of the recursion returns its input. For a negative exponent, applying the positive power to the inverse-power fixed-point equation gives the equivalent positive-power fixed-point equation.",
+      "clause": "integer-iterates",
+      "conclusion": "Absolute-value normalization preserves exactly the set of permutations fixed by the signed power, hence preserves its avoiding subset and count.",
+      "definitions": "The natural absolute value supplies the number of forward iterates. A bijection and its inverse fix the same points.",
+      "dependencies": "The local recursion computes the forward power after taking the natural absolute value of the signed exponent. The inverse of the cycle word makes the fixed-set reduction exact.",
+      "hypotheses": "The map is a bijection of the size-indexed permutation domain, as the ordered cycle word recovers the cycles by its record values.",
+      "nonvacuity": "The identity permutation at size one witnesses a fixed avoider for every exponent and pattern.",
+      "quantifiers": "The exponent ranges over every integer. The fixed-set comparison is made for each size and each valid starting permutation.",
+      "scope_and_credit": "The integer action and the inverse convention are specified by Archer and Laudone in Section 5 on page 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Avoidance is automatic below length three. A return after the given exponent allows any smaller period that divides a positive exponent.",
+      "clause": "fixed-avoider-count",
+      "conclusion": "The resulting natural number agrees with the paper’s fixed-avoider count because the encoding gives a bijection of the two counted sets.",
+      "definitions": "The set consists of one-line permutation words satisfying the avoidance predicate and the return condition. Its cardinality is the fixed-avoider count.",
+      "dependencies": "The count depends on the two preceding definitions and Mathlib’s cardinality of a set of finite cardinality.",
+      "hypotheses": "Each selected word must satisfy the permutation, avoidance and fixed-point tests at the chosen parameters.",
+      "nonvacuity": "All candidate words belong to the finite set of permutations of the prescribed range, so the cardinality is the ordinary finite count.",
+      "quantifiers": "For each pattern, length and exponent the count ranges over all permutations of just that length.",
+      "scope_and_credit": "Section 5 on page 15 defines this sequence. Section 4 separately studies avoidance along initial orbit segments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first size is one. Signed and zero exponents are covered by the integer action and reflexive pairs are included.",
+      "clause": "equality-for-all-positive-lengths",
+      "conclusion": "The biconditional requires every accepted pair to satisfy all the count equalities and requires acceptance for every pair satisfying them.",
+      "definitions": "The sequence relation is pointwise equality on positive lengths. The two sequence indices specify which iterate is used in each count.",
+      "dependencies": "The universal comparison uses the target’s own cardinalities at each length and the same given pattern for both sides.",
+      "hypotheses": "There is no order or distinctness constraint on the pair of exponents. Each compared length must be at least one.",
+      "nonvacuity": "The positive-length domain is infinite, and equality at any finite list of sampled lengths leaves the universal conclusion open.",
+      "quantifiers": "A single pattern and pair of integer exponents are fixed before quantifying over all positive lengths. The two counts share that pattern and length.",
+      "scope_and_credit": "Question 5.8 on page 19 states this all-length relation. The two subsequent conjectures specify separate assertions about some comparisons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tuple inputs that do not encode patterns need no specified answer. The absolute-value entries cover zero and every pair of exponent magnitudes.",
+      "clause": "computable-criterion",
+      "conclusion": "The target formalizes a characterization as the existence of a computable Boolean test with a proof that its true answers match the original relation exactly.",
+      "definitions": "The first three input components encode the values of the pattern. The last two encode absolute exponents, which determine the fixed sets.",
+      "dependencies": "Mathlib supplies the computability predicate for a function on a tuple of five natural numbers. The criterion is tested against a universal equality of the frozen fixed counts.",
+      "hypotheses": "Boolean outputs are required to come from a computable function on natural-number tuples. The correctness obligation is imposed on tuples drawn from the mathematical domain.",
+      "nonvacuity": "Testing any single length is a finite enumeration, while a uniform computable decision procedure for the all-length relation is the obligation in this target.",
+      "quantifiers": "One criterion is shared by all six patterns and every integer pair, with a correctness condition at every positive permutation size.",
+      "scope_and_credit": "The 2024 paper poses the general classification as a question. This manuscript makes its interpretation explicit by requesting a single computable Boolean criterion for the classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2fe00022daa5fdbb26c679f5c4e1468a829dcd24ce18a7f8cc2dfdf5a2cea183",
+  "repository": "lean4human/L4H-20261211-015701-92BE-ArcherLaudoneEqualFixedAvoiderCounts",
+  "reviewer_operation": "site-review-WAJhWDe2TI35MRCfc6BrbIBa5mpZORoZIfwCp8Z4SJY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 5.8 on page 19 of the first arXiv version requests the full comparison for a given pattern of length three over all positive sizes. Page 2 supplies the permutation domain, classical avoidance and the ordered cycle convention. Page 15 supplies the signed action, the return condition and the fixed-avoider count. The frozen target preserves these clauses and requires both directions of the comparison for one computable criterion. The criterion formalizes the requested characterization. The local iterator starts at the input and applies the same map at each successor, so its two uses retain the meaning of the cycle trace and the fixed-point test.",
+  "source_digest": "dd59b71cd372c12536f3e60142829987d30b431032e5ca0c89418b0fba60ab0a",
+  "target_id": "proposition"
+}
