@@ -20,6 +20,26 @@ Write $S_n$ for the permutations of $\{1,\ldots,n\}$. A permutation $\pi$ avoids
 
 The fundamental bijection $\theta$ writes each cycle of $\pi$ starting with its largest entry, orders the cycles by increasing largest entry, and removes the parentheses to obtain a new permutation in one-line notation. The zero iterate is the identity. Negative iterates use the inverse bijection, so $\theta^k$ and $\theta^{|k|}$ have the same fixed points for every integer $k$.
 
+## Source attribution
+
+Authors: Kassie Archer, Robert P. Laudone
+
+Location: Question 5.8 on page 19, with the definitions of pattern avoidance and the fundamental bijection on page 2 and the fixed-avoider counts and integer action on page 15.
+
+Kassie Archer and Robert P. Laudone posed the general question. They reported recurring equalities among the counts and followed the question with two conjectures about particular comparisons.
+
+Previous manuscript commit: `2d912576f6de6971b5d18f354eb23f934590ae80`
+
+## 中文题面
+
+给定模式 $\sigma\in S_3$，刻画满足下式的所有整数对 $(i,j)$。
+$$
+f_n^i(\sigma)=f_n^j(\sigma)\qquad\text{对每个整数 }n\ge 1.
+$$
+其中 $f_n^k(\sigma)$ 计数所有在单行记法中规避 $\sigma$ 且满足 $\theta^k(\pi)=\pi$ 的排列 $\pi\in S_n$。
+
+Lean 目标要求给出可计算的判定准则。输入为模式与两个迭代次数，准则恰在这两个次数满足题意时返回真。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
