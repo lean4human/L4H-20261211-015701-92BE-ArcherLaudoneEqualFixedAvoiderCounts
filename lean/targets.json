@@ -32,11 +32,11 @@
         "locator": "Question 5.8 on page 19, with the definitions of pattern avoidance and the fundamental bijection on page 2 and the fixed-avoider counts and integer action on page 15.",
         "path": "README.md",
         "prior_credit": "Kassie Archer and Robert P. Laudone posed the general question. They reported recurring equalities among the counts and followed the question with two conjectures about particular comparisons.",
-        "revision": "2d912576f6de6971b5d18f354eb23f934590ae80",
-        "sha256": "864cf93883dd5d28edcbdce6837d22901ebcc9a19a41d99e93b37359bead5ea0"
+        "revision": "712c40eef52370c3bf3765b6005cf8bd3c2312b9",
+        "sha256": "dd59b71cd372c12536f3e60142829987d30b431032e5ca0c89418b0fba60ab0a"
       },
       "state": "preparing",
-      "target_digest": "1f4b92e53f48e1ccbea60c66a07cd883261e2e67858170a1e8c69e631b71e7ca"
+      "target_digest": "de047931fee1d9e124039b3f7aa072de2df64fe5eb8128008e27110ab2aa5c87"
     }
   }
 }
